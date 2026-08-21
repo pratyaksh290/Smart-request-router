@@ -40,6 +40,10 @@ class SmartRouter:
             ## python heapq = min-heap. so, inverted the score to act as a max-heap. 
             heapq.heappush(agent_heap, (-score, agent.id)) 
 
+            ## FIX: check if the heap is empty before popping. 
+            if not agent_heap: 
+                return None 
+
         ## pop the best agent (highest score). 
         best_agent_id = heapq.heappop(agent_heap)[1] 
         best_agent = self.agents[best_agent_id] 
