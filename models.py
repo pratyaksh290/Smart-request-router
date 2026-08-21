@@ -13,3 +13,4 @@ class Agent(BaseModel):
     skills: List[str]
     resolved_categories: Dict[str, int] = {}  ## example:- "tech_support": 5 / "billing": 2
     active_tickets: int = 0
+    is_available: bool = True 

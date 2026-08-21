@@ -33,6 +33,9 @@ class SmartRouter:
 
         agent_heap = [] 
         for agent in self.agents.values(): 
+            if not agent.is_available: 
+                continue 
+
             score = self.calculate_score(request, agent) 
             ## python heapq = min-heap. so, inverted the score to act as a max-heap. 
             heapq.heappush(agent_heap, (-score, agent.id)) 
