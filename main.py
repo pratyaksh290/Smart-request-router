@@ -23,3 +23,7 @@ def route_ticket(request: Request):
         "agent_id": assigned_agent.id,
         "current_load": assigned_agent.active_tickets
     }
+
+@app.get("/agents/", summary="List all agents and their current load")
+def get_agents():
+    return {"agents": routing_engine.agents}
